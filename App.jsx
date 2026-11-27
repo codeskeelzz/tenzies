@@ -1,11 +1,25 @@
+import { useState } from "react"
 import Die from "./Die"
 
 export default function App() {
-    
+
+    let [dice, setDice] = useState(generateAllNewDice())
+
+    //Generate all 10 Dice number
+    function generateAllNewDice() {
+        return new Array(10)
+            .fill(0)
+            .map(() => Math.ceil(Math.random() * 6))
+    }
+
+    const diceElements = dice.map(num => <Die value={num} />)
+
+
     return (
         <main>
-            <h1>My App</h1>
-            <Die />
+            <div className="dice-container">
+                {diceElements}
+            </div>
         </main>
     )
 }

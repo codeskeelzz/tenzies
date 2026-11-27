@@ -1,4 +1,4 @@
-export default function Die() {
+export default function Die(props) {
    
-    return <button>2</button>
+    return <button>{props.value}</button>
 }
