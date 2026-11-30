@@ -7,12 +7,8 @@ export default function App() {
 
     let [dice, setDice] = useState(generateAllNewDice())
 
-     if (
-        dice.every(die => die.isHeld) && 
+     const gameWon = dice.every(die => die.isHeld) &&
         dice.every(die => die.value === dice[0].value)
-    ) {
-        console.log("Game won!")
-    }
 
     //Generate all 10 Dice number
     function generateAllNewDice() {
@@ -57,7 +53,9 @@ export default function App() {
             <div className="dice-container">
                 {diceElements}
             </div>
-            <button className="roll-dice" onClick={rollDice}>Roll</button>
+            <button className="roll-dice" onClick={rollDice}>
+                {gameWon ? "New Game" : "Roll"}
+            </button>
         </main>
     )
 }
